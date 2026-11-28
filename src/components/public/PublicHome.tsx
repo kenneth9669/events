@@ -610,11 +610,11 @@ export const PublicHome: React.FC<PublicHomeProps> = ({ onNavigateTab }) => {
                     onClick={() => setSelectedTournamentId(t.id)}
                     className="p-3 rounded border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent-sports)] transition-colors cursor-pointer flex items-center justify-between gap-3 shadow-2xs"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="font-bold text-xs text-[var(--text-primary)] truncate">
                         {t.title}
                       </div>
-                      <div className="text-[10px] text-[var(--text-muted)] font-mono flex items-center gap-2 mt-0.5">
+                      <div className="text-[10px] text-[var(--text-muted)] font-mono flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-1">
                         <span>{t.sport_type}</span>
                         <span>•</span>
                         <span>{t.format.replace('_', ' ')}</span>
@@ -655,11 +655,11 @@ export const PublicHome: React.FC<PublicHomeProps> = ({ onNavigateTab }) => {
                     onClick={() => setSelectedTournamentId(t.id)}
                     className="p-3 rounded border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent-esports)] transition-colors cursor-pointer flex items-center justify-between gap-3 shadow-2xs"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="font-bold text-xs text-[var(--text-primary)] truncate">
                         {t.title}
                       </div>
-                      <div className="text-[10px] text-[var(--text-muted)] font-mono flex items-center gap-2 mt-0.5">
+                      <div className="text-[10px] text-[var(--text-muted)] font-mono flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-1">
                         <span>{t.sport_type}</span>
                         <span>•</span>
                         <span>{t.format.replace('_', ' ')}</span>

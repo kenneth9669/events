@@ -77,9 +77,9 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
   const esportsDisciplines = ['Mobile Legends: Bang Bang', 'Call of Duty: Mobile', 'PUBG Mobile', 'Blood Strike'];
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 font-sans">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 font-sans">
       {/* Page Header */}
-      <div className="mb-8 space-y-2">
+      <div className="mb-6 space-y-2">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-sports)]">
           <Trophy className="w-4 h-4" />
           <span>Magsaysay Competitive Championships</span>
@@ -93,14 +93,14 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
       </div>
 
       {/* Category Toggle Tabs */}
-      <div className="flex items-center gap-2 mb-4 font-mono text-xs">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 mb-4 font-mono text-xs">
         <button
           type="button"
           onClick={() => {
             setSelectedCategory('all');
             setSelectedDiscipline('all');
           }}
-          className={`px-4 py-2 rounded font-semibold transition-colors cursor-pointer border ${
+          className={`flex-1 sm:flex-initial text-center justify-center px-4 py-2 rounded font-semibold transition-colors cursor-pointer border ${
             selectedCategory === 'all'
               ? 'bg-[var(--primary-accent)] text-white border-[var(--primary-accent)] shadow-xs'
               : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -115,7 +115,7 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
             setSelectedCategory('sports');
             setSelectedDiscipline('all');
           }}
-          className={`px-4 py-2 rounded font-semibold transition-colors cursor-pointer border flex items-center gap-1.5 ${
+          className={`flex-1 sm:flex-initial text-center justify-center px-4 py-2 rounded font-semibold transition-colors cursor-pointer border flex items-center gap-1.5 ${
             selectedCategory === 'sports'
               ? 'bg-[var(--accent-sports)] text-white border-[var(--accent-sports)] shadow-xs'
               : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -131,7 +131,7 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
             setSelectedCategory('esports');
             setSelectedDiscipline('all');
           }}
-          className={`px-4 py-2 rounded font-semibold transition-colors cursor-pointer border flex items-center gap-1.5 ${
+          className={`flex-1 sm:flex-initial text-center justify-center px-4 py-2 rounded font-semibold transition-colors cursor-pointer border flex items-center gap-1.5 ${
             selectedCategory === 'esports'
               ? 'bg-[var(--accent-esports)] text-white border-[var(--accent-esports)] shadow-xs'
               : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -295,7 +295,7 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4.5">
           {tournaments.map((t) => {
             const isEsports = t.discipline_category === 'esports';
             const isCompleted = t.status === 'completed';
@@ -315,26 +315,26 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
                 }}
                 className="group rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary-accent)] transition-all flex flex-col justify-between overflow-hidden shadow-xs cursor-pointer hover:shadow-md"
               >
-                <div className="p-4 space-y-3">
+                <div className="p-3.5 sm:p-4 space-y-3">
                   {/* Discipline Badge & Status */}
                   <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
                       {isEsports ? (
-                        <span className="p-1 rounded bg-[var(--accent-esports)]/10 text-[var(--accent-esports)] border border-[var(--accent-esports)]/30">
+                        <span className="p-1 rounded bg-[var(--accent-esports)]/10 text-[var(--accent-esports)] border border-[var(--accent-esports)]/30 shrink-0">
                           <Gamepad2 className="w-3.5 h-3.5" />
                         </span>
                       ) : (
-                        <span className="p-1 rounded bg-[var(--accent-sports)]/10 text-[var(--accent-sports)] border border-[var(--accent-sports)]/30">
+                        <span className="p-1 rounded bg-[var(--accent-sports)]/10 text-[var(--accent-sports)] border border-[var(--accent-sports)]/30 shrink-0">
                           <Trophy className="w-3.5 h-3.5" />
                         </span>
                       )}
 
-                      <span className="font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                      <span className="font-bold uppercase tracking-wider text-[var(--text-primary)] truncate">
                         {t.sport_type}
                       </span>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded font-bold uppercase ${
+                    <span className={`px-2 py-0.5 rounded font-bold uppercase shrink-0 ${
                       isCompleted ? 'bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/30' :
                       t.status === 'ongoing' ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30' :
                       'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
@@ -344,13 +344,13 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-bold text-base text-[var(--text-primary)] font-heading group-hover:text-[var(--primary-accent)] transition-colors line-clamp-2">
+                  <h3 className="font-bold text-sm sm:text-base text-[var(--text-primary)] font-heading group-hover:text-[var(--primary-accent)] transition-colors line-clamp-2 leading-snug">
                     {t.title}
                   </h3>
 
                   {/* Champion Award callout if completed */}
                   {isCompleted && t.champion_team_name && (
-                    <div className="p-2.5 rounded border border-amber-500/30 bg-amber-500/10 flex items-center gap-2 text-xs font-mono">
+                    <div className="p-2 sm:p-2.5 rounded-md border border-amber-500/30 bg-amber-500/10 flex items-center gap-2 text-xs font-mono">
                       <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
                       <div className="min-w-0">
                         <div className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400">
@@ -364,40 +364,40 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
                   )}
 
                   {/* Details Grid */}
-                  <div className="space-y-1 text-xs font-mono text-[var(--text-muted)] pt-1">
-                    <div className="flex items-center gap-1.5">
+                  <div className="space-y-1.5 text-xs font-mono text-[var(--text-muted)] pt-2 border-t border-[var(--border)]/60">
+                    <div className="flex items-center gap-2 min-w-0">
                       <Shield className="w-3.5 h-3.5 text-purple-500 shrink-0" />
-                      <span>{t.format.replace('_', ' ').toUpperCase()}</span>
+                      <span className="truncate">{t.format.replace('_', ' ').toUpperCase()}</span>
                       {t.qualification_slots > 0 && (
-                        <span className="text-[10px] text-blue-500">• Top {t.qualification_slots} Advance</span>
+                        <span className="text-[10px] text-blue-500 shrink-0 font-medium">• Top {t.qualification_slots} Advance</span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2 min-w-0">
                       <Calendar className="w-3.5 h-3.5 text-[var(--primary-accent)] shrink-0" />
-                      <span>Starts {startDateFormatted}</span>
+                      <span className="truncate">Starts {startDateFormatted}</span>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2 min-w-0">
                       <MapPin className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       <span className="truncate">{t.venue_name}</span>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2 min-w-0">
                       <Users className="w-3.5 h-3.5 text-[var(--accent-event)] shrink-0" />
-                      <span>{t.teams_count} Teams Registered</span>
+                      <span className="truncate">{t.teams_count} Teams Registered</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Footer Action */}
-                <div className="px-4 py-2.5 border-t border-[var(--border)] bg-[var(--surface-elevated)] flex items-center justify-between text-xs font-mono">
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                <div className="px-3.5 sm:px-4 py-2.5 border-t border-[var(--border)] bg-[var(--surface-elevated)] flex items-center justify-between gap-2 text-xs font-mono">
+                  <span className="text-[10px] sm:text-[11px] text-[var(--text-muted)] truncate min-w-0">
                     {t.format === 'round_robin' || t.format === 'league' ? 'Standings & Schedules' : 'Brackets & Scores'}
                   </span>
-                  <div className="flex items-center gap-1 text-[var(--primary-accent)] font-semibold group-hover:translate-x-0.5 transition-transform">
+                  <div className="flex items-center gap-1 text-[var(--primary-accent)] font-semibold shrink-0 text-[11px] sm:text-xs group-hover:translate-x-0.5 transition-transform">
                     <span>View Championship</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                   </div>
                 </div>
               </div>

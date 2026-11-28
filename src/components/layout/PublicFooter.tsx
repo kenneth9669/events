@@ -10,7 +10,7 @@ export const PublicFooter: React.FC<PublicFooterProps> = ({ onAdminClick }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
         <div className="text-center sm:text-left">
           <div className="font-bold text-sm text-[var(--text-primary)]">
-            Magsaysay City Events & Tournaments
+            Magsaysay Events & Tournaments
           </div>
           <div className="text-xs text-[var(--text-muted)] mt-1">
             Official Civic Information Portal &bull; Sports Championships &bull; Community Celebrations
