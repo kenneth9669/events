@@ -271,8 +271,8 @@ export const MatchScheduleManager: React.FC = () => {
 
       {/* Matches Table */}
       <div className="rounded border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full text-left text-xs border-collapse min-w-[720px]">
             <thead>
               <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-muted-text)] font-mono text-[11px] uppercase tracking-wider">
                 <th className="py-2 px-2.5">Match ID</th>

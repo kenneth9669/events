@@ -421,8 +421,8 @@ export const PublicTournamentDetailModal: React.FC<PublicTournamentDetailModalPr
                     </div>
                   ) : (
                     <div className="border border-[var(--border)] rounded overflow-hidden">
-                      <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs font-mono">
+                      <div className="overflow-x-auto w-full">
+                        <table className="w-full text-left text-xs font-mono min-w-[580px]">
                           <thead className="bg-[var(--surface-elevated)] border-b border-[var(--border)] text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
                             <tr>
                               <th className="py-2.5 px-3 text-center w-12">Rank</th>

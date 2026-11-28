@@ -429,19 +429,21 @@ export const UnifiedPublicCalendar: React.FC<UnifiedPublicCalendarProps> = ({
           {/* VIEW 1: MONTH VIEW */}
           {viewMode === 'month' && (
             <div className="border border-[var(--border)] rounded-lg overflow-hidden bg-[var(--surface)] shadow-xs">
-              {/* Day Headers */}
-              <div className="grid grid-cols-7 border-b border-[var(--border)] bg-[var(--surface-elevated)] text-center text-[11px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-wider py-2">
-                <div>Sun</div>
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div>Sat</div>
-              </div>
+              <div className="overflow-x-auto w-full">
+                <div className="min-w-[620px]">
+                  {/* Day Headers */}
+                  <div className="grid grid-cols-7 border-b border-[var(--border)] bg-[var(--surface-elevated)] text-center text-[11px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-wider py-2">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                  </div>
 
-              {/* Day Grid */}
-              <div className="grid grid-cols-7 divide-x divide-y divide-[var(--border)]">
+                  {/* Day Grid */}
+                  <div className="grid grid-cols-7 divide-x divide-y divide-[var(--border)]">
                 {monthData.map((dayObj, index) => {
                   const isToday =
                     dayObj.date.toDateString() === new Date().toDateString();
@@ -508,12 +510,16 @@ export const UnifiedPublicCalendar: React.FC<UnifiedPublicCalendarProps> = ({
                 })}
               </div>
             </div>
-          )}
+          </div>
+        </div>
+      )}
 
           {/* VIEW 2: WEEK VIEW */}
           {viewMode === 'week' && (
             <div className="border border-[var(--border)] rounded-lg overflow-hidden bg-[var(--surface)] shadow-xs">
-              <div className="grid grid-cols-7 divide-x divide-[var(--border)]">
+              <div className="overflow-x-auto w-full">
+                <div className="min-w-[700px]">
+                  <div className="grid grid-cols-7 divide-x divide-[var(--border)]">
                 {weekData.map((dayObj, idx) => {
                   const isToday =
                     dayObj.date.toDateString() === new Date().toDateString();
@@ -574,7 +580,9 @@ export const UnifiedPublicCalendar: React.FC<UnifiedPublicCalendarProps> = ({
                 })}
               </div>
             </div>
-          )}
+          </div>
+        </div>
+      )}
 
           {/* VIEW 3: DAY VIEW */}
           {viewMode === 'day' && (

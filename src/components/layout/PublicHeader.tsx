@@ -25,13 +25,13 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-[var(--canvas)]/95 backdrop-blur-xs border-b border-[var(--border)] transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between">
         {/* Brand */}
         <div
           onClick={() => onTabChange?.('home')}
           className="cursor-pointer"
         >
-          <Logo size="md" subtitle="Events & Tournaments" />
+          <Logo size="md" subtitle="Events & Tournaments" hideSubtitleOnMobile={true} />
         </div>
 
         {/* Desktop Navigation */}

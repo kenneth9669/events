@@ -827,8 +827,8 @@ export const ReportsManager: React.FC = () => {
 
           {/* Events Table */}
           <div className="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--surface)] shadow-xs">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)]">
+            <div className="overflow-x-auto w-full">
+              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)] min-w-[640px]">
                 <thead className="bg-[var(--surface-elevated)] text-[var(--text-muted)] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="px-4 py-2.5">Event Title</th>
@@ -983,8 +983,8 @@ export const ReportsManager: React.FC = () => {
 
           {/* Tournaments Table */}
           <div className="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--surface)] shadow-xs">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)]">
+            <div className="overflow-x-auto w-full">
+              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)] min-w-[640px]">
                 <thead className="bg-[var(--surface-elevated)] text-[var(--text-muted)] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="px-4 py-2.5">Tournament Title</th>
@@ -1141,8 +1141,8 @@ export const ReportsManager: React.FC = () => {
 
           {/* Matches Table */}
           <div className="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--surface)] shadow-xs">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)]">
+            <div className="overflow-x-auto w-full">
+              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)] min-w-[640px]">
                 <thead className="bg-[var(--surface-elevated)] text-[var(--text-muted)] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="px-4 py-2.5">Tournament & Match</th>
@@ -1288,8 +1288,8 @@ export const ReportsManager: React.FC = () => {
               )}
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)]">
+            <div className="overflow-x-auto w-full">
+              <table className="w-full text-left font-mono text-xs divide-y divide-[var(--border)] min-w-[640px]">
                 <thead className="bg-[var(--surface-elevated)] text-[var(--text-muted)] uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="px-3.5 py-2.5 text-center w-12">Rank</th>

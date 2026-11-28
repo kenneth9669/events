@@ -309,8 +309,8 @@ export const TeamsManager: React.FC = () => {
 
       {/* Teams Table */}
       <div className="border border-[var(--border)] rounded-lg overflow-hidden bg-[var(--surface)] shadow-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full text-left text-xs border-collapse min-w-[720px]">
             <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-muted)] font-mono uppercase text-[11px] tracking-wider">
               <tr>
                 <th className="py-2 px-3 w-10 text-center">#</th>

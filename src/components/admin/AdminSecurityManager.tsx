@@ -265,8 +265,8 @@ export const AdminSecurityManager: React.FC = () => {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full text-left text-xs border-collapse min-w-[680px]">
             <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-muted)] font-mono uppercase text-[11px] tracking-wider">
               <tr>
                 <th className="py-2 px-3">Administrator Email</th>
@@ -371,8 +371,8 @@ export const AdminSecurityManager: React.FC = () => {
           <span className="text-[10px] font-mono text-[var(--text-muted)]">Append-Only Audit Trail</span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse font-mono">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full text-left text-xs border-collapse font-mono min-w-[620px]">
             <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-muted)] uppercase text-[11px] tracking-wider">
               <tr>
                 <th className="py-2 px-3 w-40">Timestamp</th>

@@ -138,8 +138,8 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
 
       {/* Filter and Search Bar */}
       <div className="p-4 rounded-lg bg-[var(--surface)] border border-[var(--border)] mb-6 space-y-4 shadow-xs">
-        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
+        <form onSubmit={handleSearchSubmit} className="flex flex-col lg:flex-row gap-3">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -159,7 +159,7 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
             )}
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Discipline Dropdown */}
             <select
               value={selectedDiscipline}

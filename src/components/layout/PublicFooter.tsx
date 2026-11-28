@@ -17,7 +17,7 @@ export const PublicFooter: React.FC<PublicFooterProps> = ({ onAdminClick }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 micro-label text-[10px] text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 micro-label text-[10px] text-[var(--text-muted)] text-center sm:text-right">
           <span>Swiss Grid & Scorecard v1.0</span>
           <span>&bull;</span>
           <span>Accountless Public Access</span>

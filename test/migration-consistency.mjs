@@ -42,7 +42,8 @@ for (const idx of indexMatches) {
 // 3. Extract created triggers from m1 (supports single and compound trigger events)
 const triggerMatches = [...m1.matchAll(/CREATE\s+TRIGGER\s+([a-zA-Z0-9_]+)\s+(?:BEFORE|AFTER|INSTEAD\s+OF)[\s\S]+?\s+ON\s+public\.([a-zA-Z0-9_]+)/gi)].map(m => `${m[1]} ON ${m[2]}`);
 console.log(`Found ${triggerMatches.length} triggers created in baseline migration:`, triggerMatches);
-assert.strictEqual(triggerMatches.length, 14, `Expected exactly 14 triggers in baseline schema, found ${triggerMatches.length}`);
+assert.strictEqual(triggerMatches.length, 15, `Expected exactly 15 triggers in baseline schema, found ${triggerMatches.length}`);
+assert.ok(triggerMatches.includes('trg_matches_scheduled_end_time ON matches'), 'trg_matches_scheduled_end_time must exist on matches');
 const uniqueTriggers = new Set();
 for (const trg of triggerMatches) {
   if (uniqueTriggers.has(trg)) {

@@ -371,8 +371,8 @@ DECLARE
   v_admin_id uuid;
 BEGIN
   -- Insert or fetch profile in public.admin_profiles
-  INSERT INTO public.admin_profiles (email, full_name, role, is_active)
-  VALUES (lower(trim(p_email)), trim(p_full_name), 'admin', true)
+  INSERT INTO public.admin_profiles (id, email, full_name, role, is_active)
+  VALUES (gen_random_uuid(), lower(trim(p_email)), trim(p_full_name), 'admin', true)
   ON CONFLICT (email) DO UPDATE
   SET full_name = EXCLUDED.full_name,
       is_active = true,

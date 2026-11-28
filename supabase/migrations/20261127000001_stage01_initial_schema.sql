@@ -104,13 +104,7 @@ CREATE TABLE public.matches (
   loser_team_id uuid REFERENCES public.teams(id) ON DELETE SET NULL,
   scheduled_time timestamptz,
   estimated_duration_minutes integer NOT NULL DEFAULT 120 CHECK (estimated_duration_minutes > 0),
-  scheduled_end_time timestamptz GENERATED ALWAYS AS (
-    CASE
-      WHEN scheduled_time IS NOT NULL
-      THEN scheduled_time + (estimated_duration_minutes || ' minutes')::interval
-      ELSE NULL
-    END
-  ) STORED,
+  scheduled_end_time timestamptz,
   venue_id uuid REFERENCES public.venues(id) ON DELETE SET NULL,
   publication_status text NOT NULL DEFAULT 'draft' CHECK (publication_status IN ('draft', 'published')),
   status text NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled', 'ongoing', 'completed', 'postponed', 'cancelled')),
@@ -319,6 +313,23 @@ BEGIN
     END IF;
   ELSIF NEW.status <> 'completed' THEN
     NEW.completed_at = NULL;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+-- Automatic match scheduled_end_time calculation trigger function
+CREATE OR REPLACE FUNCTION public.handle_match_scheduled_end_time()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = ''
+AS $$
+BEGIN
+  IF NEW.scheduled_time IS NOT NULL THEN
+    NEW.scheduled_end_time := NEW.scheduled_time + (COALESCE(NEW.estimated_duration_minutes, 120) * interval '1 minute');
+  ELSE
+    NEW.scheduled_end_time := NULL;
   END IF;
   RETURN NEW;
 END;
@@ -1141,6 +1152,7 @@ CREATE TRIGGER trg_standings_updated_at BEFORE UPDATE ON public.standings FOR EA
 CREATE TRIGGER trg_events_completed_at BEFORE INSERT OR UPDATE ON public.events FOR EACH ROW EXECUTE FUNCTION public.handle_completed_at();
 CREATE TRIGGER trg_tournaments_completed_at BEFORE INSERT OR UPDATE ON public.tournaments FOR EACH ROW EXECUTE FUNCTION public.handle_completed_at();
 CREATE TRIGGER trg_matches_completed_at BEFORE INSERT OR UPDATE ON public.matches FOR EACH ROW EXECUTE FUNCTION public.handle_completed_at();
+CREATE TRIGGER trg_matches_scheduled_end_time BEFORE INSERT OR UPDATE ON public.matches FOR EACH ROW EXECUTE FUNCTION public.handle_match_scheduled_end_time();
 
 -- Safeguard: Prevent accidental or unauthorized deletion of completed permanent tournaments
 CREATE OR REPLACE FUNCTION public.prevent_completed_tournament_deletion()

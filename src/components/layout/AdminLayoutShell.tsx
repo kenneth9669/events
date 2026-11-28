@@ -99,8 +99,8 @@ export const AdminLayoutShell: React.FC<AdminLayoutShellProps> = ({
       </aside>
 
       {/* Mobile Header */}
-      <header className="md:hidden sticky top-0 z-40 bg-[var(--surface)] border-b border-[var(--border)] px-4 py-3 flex items-center justify-between print:hidden">
-        <Logo size="sm" subtitle="Admin Workspace" />
+      <header className="md:hidden sticky top-0 z-40 bg-[var(--surface)] border-b border-[var(--border)] px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between print:hidden">
+        <Logo size="sm" subtitle="Admin Workspace" hideSubtitleOnMobile={true} />
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button

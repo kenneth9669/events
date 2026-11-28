@@ -1,10 +1,11 @@
 import React from 'react';
 
-interface LogoProps {
+export interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
   showWordmark?: boolean;
   subtitle?: string;
   className?: string;
+  hideSubtitleOnMobile?: boolean;
 }
 
 export const Logo: React.FC<LogoProps> = ({
@@ -12,6 +13,7 @@ export const Logo: React.FC<LogoProps> = ({
   showWordmark = true,
   subtitle = 'Events & Tournaments',
   className = '',
+  hideSubtitleOnMobile = false,
 }) => {
   const iconDimensions = {
     sm: 'w-6 h-6',
@@ -81,7 +83,7 @@ export const Logo: React.FC<LogoProps> = ({
             MAGSAYSAY
           </div>
           {subtitle && (
-            <div className={`font-sans font-semibold tracking-wider uppercase text-[var(--text-muted)] ${subtitleSizes} mt-0.5`}>
+            <div className={`font-sans font-semibold tracking-wider uppercase text-[var(--text-muted)] ${subtitleSizes} mt-0.5 truncate max-w-[130px] sm:max-w-none ${hideSubtitleOnMobile ? 'hidden sm:block' : ''}`}>
               {subtitle}
             </div>
           )}

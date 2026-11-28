@@ -31,13 +31,12 @@ BEGIN
 END
 $$;
 
--- Ensure role cannot be assumed by ordinary roles or public
-REVOKE magsaysay_retention_worker FROM PUBLIC;
+-- Ensure role cannot be assumed by ordinary roles
 REVOKE magsaysay_retention_worker FROM anon;
 REVOKE magsaysay_retention_worker FROM authenticated;
 
 -- Grant minimal necessary schema and table permissions to retention worker
-GRANT USAGE ON SCHEMA public TO magsaysay_retention_worker;
+GRANT USAGE, CREATE ON SCHEMA public TO magsaysay_retention_worker;
 GRANT SELECT, DELETE ON public.tournaments TO magsaysay_retention_worker;
 GRANT SELECT, DELETE ON public.teams TO magsaysay_retention_worker;
 GRANT SELECT, DELETE ON public.matches TO magsaysay_retention_worker;

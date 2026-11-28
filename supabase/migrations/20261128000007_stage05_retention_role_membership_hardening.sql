@@ -22,8 +22,7 @@
 -- Remove explicit membership granted to postgres during migration 6 ownership assignment
 REVOKE magsaysay_retention_worker FROM postgres;
 
--- Reaffirm revocation from public and application roles
-REVOKE magsaysay_retention_worker FROM PUBLIC;
+-- Reaffirm revocation from application roles
 REVOKE magsaysay_retention_worker FROM anon;
 REVOKE magsaysay_retention_worker FROM authenticated;
 

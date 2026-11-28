@@ -477,8 +477,8 @@ export const EventsManager: React.FC = () => {
           </div>
 
           <div className="border border-[var(--border)] rounded-[4px] overflow-hidden bg-[var(--surface)]">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto w-full">
+              <table className="w-full text-left text-xs min-w-[680px]">
                 <thead className="bg-[var(--canvas)] border-b border-[var(--border)] text-[var(--text-muted)] font-medium">
                   <tr>
                     <th className="py-2 px-2.5">Event Details</th>

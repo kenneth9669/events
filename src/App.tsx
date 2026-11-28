@@ -21,7 +21,22 @@ import { LoadingState } from './components/ui/LoadingState';
 import { fetchPublishedEvents, type EventRow } from './lib/events-service';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<PublicTab>('home');
+  const [activeTab, setActiveTab] = useState<PublicTab>(() => {
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash;
+      const pathname = window.location.pathname;
+      if (hash === '#events' || hash === '#public/events' || pathname === '/events') {
+        return 'events';
+      }
+      if (hash === '#tournaments' || hash === '#public/tournaments' || pathname === '/tournaments') {
+        return 'tournaments';
+      }
+      if (hash === '#calendar' || hash === '#public/calendar' || pathname === '/calendar') {
+        return 'calendar';
+      }
+    }
+    return 'home';
+  });
   const [eventsSearchQuery, setEventsSearchQuery] = useState<string>('');
   const [tournamentsCategory] = useState<'all' | 'sports' | 'esports'>('all');
   const [tournamentsSearchQuery, setTournamentsSearchQuery] = useState<string>('');
@@ -35,22 +50,23 @@ export default function App() {
   const [adminActivePath, setAdminActivePath] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash;
-      if (hash === '#admin/events') {
+      const pathname = window.location.pathname;
+      if (hash === '#admin/events' || pathname === '/admin/events') {
         return '/admin/events';
       }
-      if (hash === '#admin/tournaments') {
+      if (hash === '#admin/tournaments' || pathname === '/admin/tournaments') {
         return '/admin/tournaments';
       }
-      if (hash === '#admin/schedules') {
+      if (hash === '#admin/schedules' || pathname === '/admin/schedules') {
         return '/admin/schedules';
       }
-      if (hash === '#admin/reports') {
+      if (hash === '#admin/reports' || pathname === '/admin/reports') {
         return '/admin/reports';
       }
-      if (hash === '#admin/teams') {
+      if (hash === '#admin/teams' || pathname === '/admin/teams') {
         return '/admin/teams';
       }
-      if (hash === '#admin/security') {
+      if (hash === '#admin/security' || pathname === '/admin/security') {
         return '/admin/security';
       }
     }
@@ -61,8 +77,10 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash;
       const search = window.location.search;
+      const pathname = window.location.pathname;
       if (
         hash.startsWith('#admin') ||
+        pathname.startsWith('/admin') ||
         search.includes('mode=admin') ||
         search.includes('view=admin')
       ) {
@@ -100,40 +118,47 @@ export default function App() {
   }, [portalMode]);
 
   useEffect(() => {
-    const handleHashChange = () => {
+    const handleLocationChange = () => {
       const hash = window.location.hash;
-      if (hash.startsWith('#admin')) {
+      const pathname = window.location.pathname;
+
+      if (hash.startsWith('#admin') || pathname.startsWith('/admin')) {
         setPortalMode('admin');
-        if (hash === '#admin/events') {
+        if (hash === '#admin/events' || pathname === '/admin/events') {
           setAdminActivePath('/admin/events');
-        } else if (hash === '#admin/tournaments') {
+        } else if (hash === '#admin/tournaments' || pathname === '/admin/tournaments') {
           setAdminActivePath('/admin/tournaments');
-        } else if (hash === '#admin/schedules') {
+        } else if (hash === '#admin/schedules' || pathname === '/admin/schedules') {
           setAdminActivePath('/admin/schedules');
-        } else if (hash === '#admin/reports') {
+        } else if (hash === '#admin/reports' || pathname === '/admin/reports') {
           setAdminActivePath('/admin/reports');
-        } else if (hash === '#admin/teams') {
+        } else if (hash === '#admin/teams' || pathname === '/admin/teams') {
           setAdminActivePath('/admin/teams');
-        } else if (hash === '#admin/security') {
+        } else if (hash === '#admin/security' || pathname === '/admin/security') {
           setAdminActivePath('/admin/security');
         } else {
           setAdminActivePath('/admin/dashboard');
         }
       } else {
         setPortalMode('public');
-        if (hash === '#events' || hash === '#public/events') {
+        if (hash === '#events' || hash === '#public/events' || pathname === '/events') {
           setActiveTab('events');
-        } else if (hash === '#tournaments' || hash === '#public/tournaments') {
+        } else if (hash === '#tournaments' || hash === '#public/tournaments' || pathname === '/tournaments') {
           setActiveTab('tournaments');
-        } else if (hash === '#calendar' || hash === '#public/calendar') {
+        } else if (hash === '#calendar' || hash === '#public/calendar' || pathname === '/calendar') {
           setActiveTab('calendar');
-        } else if (hash === '#home' || hash === '' || hash === '#public') {
+        } else if (hash === '#home' || hash === '' || hash === '#public' || pathname === '/') {
           setActiveTab('home');
         }
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
   }, []);
 
   const handleNavigateToAdmin = (path = '/admin/dashboard') => {

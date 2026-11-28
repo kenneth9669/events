@@ -2,6 +2,61 @@
 
 All notable changes to the Magsaysay Events & Tournament Management System are documented here.
 
+## [Responsive Design & Vercel Production Redeployment] - 2026-11-29 — Full Responsive Optimization & Production Redeployment
+
+### Added & Resolved
+- **Full Responsive Viewport Optimization (Zero-Overflow Architecture):**
+  - Enhanced all public-facing views and administrative workspace interfaces to adapt naturally to all device form factors:
+    - Target Viewports Tested & Verified: 320px, 360px, 375px, 390px, 430px, 600px, 768px, 820px, 1024px, 1280px, 1366px, 1440px, 1600px, and 1920px.
+    - Verified 100% zero horizontal overflow (`scrollWidth <= innerWidth`) across all 14 viewports in both Light and Dark themes (336/336 layout checks passed).
+  - **Navigation & Shell Adaptations:**
+    - `PublicHeader.tsx`: Implemented mobile-responsive padding (`px-3 sm:px-6`), logo subtitle conditional hiding on small screens (`hideSubtitleOnMobile`), and hamburger menu drawer.
+    - `AdminLayoutShell.tsx`: Responsive mobile top bar (`px-3 sm:px-4`), backdrop-blur drawer overlay (`w-[240px] max-w-[80vw]`), and sticky 230px desktop sidebar.
+    - `PublicFooter.tsx`: Flexible multi-line wrapping (`flex-wrap justify-center sm:justify-end`) preventing small-device horizontal overflow.
+  - **Public Views & Unified Calendar:**
+    - `UnifiedPublicCalendar.tsx`: Added contained horizontal scrolling (`overflow-x-auto w-full min-w-[620px]`) for Month and (`min-w-[700px]`) Week views, preventing full-window scroll spills on smartphones.
+    - `PublicTournamentsDirectory.tsx`: Refactored filter controls with `flex flex-col lg:flex-row` and `flex-wrap` dropdown groupings, eliminating tablet-width layout breakage.
+    - `PublicHome.tsx`: Fully responsive hero banner, 2-column mobile KPI cards (`grid-cols-2 lg:grid-cols-4`), and stacked tournament cards.
+  - **Administrative Tables & Modals:**
+    - Added container-level horizontal scrolling (`overflow-x-auto w-full`) and calibrated column minimum widths (`min-w-[640px]..[760px]`) across `EventsManager`, `TournamentsManager`, `MatchScheduleManager`, `TeamsManager`, `ReportsManager`, and `AdminSecurityManager`.
+    - Modal dialogs (`Dialog.tsx`, bracket modals, printable sheets) constrained with responsive padding and max-height scrolling (`max-h-[88vh] overflow-y-auto`).
+- **Vercel Production Deployment Configuration:**
+  - Created root `vercel.json` with SPA catch-all rewrites: `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }` for clean deep linking and client-side routing on Vercel.
+  - Updated `App.tsx` with dual routing (supporting both URL pathnames like `/calendar` or `/admin/schedules` and hash routes) with `popstate` and `hashchange` listeners.
+- **Admin Provisioning RPC Fix (`20261129000012_fix_gateway_provision_admin_id.sql`):**
+  - Resolved `null value in column "id" of relation "admin_profiles" violates not-null constraint` by setting `DEFAULT gen_random_uuid()` on `admin_profiles.id` and updating `gateway_provision_admin` to generate a random UUID on new administrator insertion.
+- **Option 4C Authentication Edge Functions Deployed:**
+  - Deployed all 6 authentication functions (`admin-login`, `admin-logout`, `admin-refresh`, `admin-unlock`, `auth-failed-login`, `admin-provision`) to Supabase.
+  - Configured `JWT_PRIVATE_KEY_PEM` ECDSA P-256 key secret.
+- **Automated Verification:**
+  - Automated CDP responsive test suite (`test/responsive-viewport-validation.mjs`): 336/336 tests passed (100%).
+  - Admin provisioning ID regression test suite (`test/admin-provisioning-id-regression.mjs`): 5/5 passed.
+  - TypeScript strict check (`npx tsc -b`): 0 errors.
+  - Production build (`npm run build`): Completed in 2.41s.
+
+## [Supabase Production Database Deployment] - 2026-11-29 — Production Database Migration Deployment
+
+### Added & Resolved
+- **Full Production Database Migration Deployment:**
+  - Deployed all 11 sequential SQL migrations to the linked remote Supabase production project `tmpawrkiowvnoyyhptfv` (`kenneth9669's Project`) using `npx supabase db push --remote`.
+  - Verified remote migration status via `npx supabase migration list --remote`: 11/11 migrations verified applied.
+  - Verified remote database schema via `npx supabase inspect db table-stats --remote`: 17 relations established across `public` and `auth_private`.
+- **PostgreSQL Immutability Error Resolution (SQLSTATE 42P17):**
+  - Resolved `ERROR: generation expression is not immutable (SQLSTATE 42P17)` in `supabase/migrations/20261127000001_stage01_initial_schema.sql` on `public.matches.scheduled_end_time`.
+  - Replaced the non-immutable `GENERATED ALWAYS AS ... STORED` column with standard nullable `timestamptz`.
+  - Implemented `handle_match_scheduled_end_time()` trigger function with `SECURITY INVOKER` and attached `trg_matches_scheduled_end_time` before insert or update on `public.matches`.
+  - Validated edge cases: duration calculation, default 120-minute fallback on omitted duration, explicit NULL `SQLSTATE 23502` constraint enforcement, application override prevention, and Asia/Manila (UTC+8) timezone arithmetic.
+- **PL/pgSQL Block Syntax Correction:**
+  - Fixed syntax error in `supabase/migrations/20261128000005_stage05_remediation.sql` where `BEGIN ... EXCEPTION` block closed with `END IF;` instead of `END;`.
+- **PostgreSQL Role & Schema Privileges Corrections:**
+  - Fixed role revocation syntax in `20261128000006_stage05_retention_hardening.sql` and `20261128000007_stage05_retention_role_membership_hardening.sql`: removed invalid `REVOKE role FROM PUBLIC` (PUBLIC is not a catalog role).
+  - Granted `USAGE, CREATE ON SCHEMA public` to `magsaysay_retention_worker` to permit function ownership assignment (`ALTER FUNCTION ... OWNER TO`) under PostgreSQL schema privilege rules.
+- **Verification & Consistency:**
+  - `test/migration-consistency.mjs`: 0 conflicts, 100% idempotent order.
+  - `test/scheduled-end-time-trigger.mjs`: 11/11 assertions passed.
+  - TypeScript strict compilation: 0 errors (`npx tsc -b`).
+  - Production build: Succeeded cleanly (`npm run build`).
+
 ## [Stage 13 Final Polish, Production Verification & Launch Readiness] - 2026-11-28 — Milestone Verification & Launch Readiness
 
 ### Verified & Reconciled

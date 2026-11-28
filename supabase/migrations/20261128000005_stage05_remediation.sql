@@ -99,7 +99,7 @@ BEGIN
         v_retention_auth := current_setting('magsaysay.retention_cleanup_active', true);
       EXCEPTION WHEN OTHERS THEN
         v_retention_auth := NULL;
-      END IF;
+      END;
 
       IF v_retention_auth = 'authorized_retention_service_role' THEN
         v_cutoff := clock_timestamp() - INTERVAL '25 days';

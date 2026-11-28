@@ -381,8 +381,8 @@ export const TournamentsManager: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+          <div className="overflow-x-auto w-full">
+            <table className="w-full text-left border-collapse text-xs min-w-[760px]">
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted-text)] uppercase font-mono tracking-wider">
                   <th className="py-2 px-2.5">Tournament & Sport</th>
