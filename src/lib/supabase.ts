@@ -1,16 +1,24 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../types/database';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key';
+export const DEFAULT_SUPABASE_URL = 'https://tmpawrkiowvnoyyhptfv.supabase.co';
+export const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_XYjGla5BY-X6ZIiyV4F_cA_YwQS6JH7';
 
-if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
-  // Graceful log in development mode without throwing fatal crashes
-  if (import.meta.env.DEV) {
-    console.info(
-      'Magsaysay City: Supabase environment variables not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.'
-    );
-  }
+const envUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+
+export const supabaseUrl =
+  envUrl && !envUrl.includes('placeholder')
+    ? envUrl
+    : DEFAULT_SUPABASE_URL;
+
+export const supabaseAnonKey =
+  envKey && !envKey.includes('placeholder')
+    ? envKey
+    : DEFAULT_SUPABASE_ANON_KEY;
+
+export function isLiveSupabaseAvailable(): boolean {
+  return Boolean(supabaseUrl && !supabaseUrl.includes('placeholder'));
 }
 
 /**

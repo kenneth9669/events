@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { supabase, supabaseUrl } from './supabase';
 
 export interface AdminUser {
   id: string;
@@ -101,7 +101,6 @@ export async function validateCurrentAdminSession(): Promise<{
  * Issues native ES256 custom access tokens and SHA-256 backed refresh sessions.
  */
 export async function signInAdmin(email: string, password: string): Promise<AdminLoginResult> {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
   const isPlaceholder = !supabaseUrl || supabaseUrl.includes('placeholder');
 
   // Development fallback when cloud Supabase Edge Functions are unconfigured
@@ -137,9 +136,20 @@ export async function signInAdmin(email: string, password: string): Promise<Admi
     });
 
     if (error) {
+      let errorMessage = error.message || 'Authentication gateway unreachable.';
+      if ('context' in error && (error as unknown as { context: unknown }).context instanceof Response) {
+        try {
+          const body = await ((error as unknown as { context: Response }).context.json());
+          if (body?.error) {
+            errorMessage = body.error;
+          }
+        } catch {
+          // keep original error message
+        }
+      }
       return {
         success: false,
-        error: error.message || 'Authentication gateway unreachable.',
+        error: errorMessage,
       };
     }
 

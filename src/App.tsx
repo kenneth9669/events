@@ -219,7 +219,7 @@ export default function App() {
   if (portalMode === 'admin') {
     if (isCheckingAuth) {
       return (
-        <div className="min-h-screen bg-[var(--canvas)] flex items-center justify-center p-6">
+        <div className="min-h-screen min-h-dvh bg-[var(--canvas)] flex items-center justify-center p-6">
           <LoadingState message="Verifying municipal administrator credentials..." />
         </div>
       );
@@ -260,7 +260,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] flex flex-col transition-colors">
+    <div className="min-h-screen min-h-dvh bg-[var(--canvas)] text-[var(--text-primary)] flex flex-col transition-colors">
       {/* Public Swiss Grid Navigation Bar */}
       <PublicHeader activeTab={activeTab} onTabChange={handlePublicTabChange} />
 

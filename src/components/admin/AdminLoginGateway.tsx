@@ -51,7 +51,7 @@ export const AdminLoginGateway: React.FC<AdminLoginGatewayProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen min-h-dvh bg-[var(--canvas)] text-[var(--text-primary)] flex flex-col items-center justify-center p-4">
       {/* Top utility bar */}
       <div className="w-full max-w-md flex items-center justify-between mb-4">
         <button

@@ -94,7 +94,7 @@ export const AdminLayoutShell: React.FC<AdminLayoutShellProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] flex flex-col md:flex-row font-sans">
+    <div className="min-h-screen min-h-dvh bg-[var(--canvas)] text-[var(--text-primary)] flex flex-col md:flex-row font-sans">
       {/* 250px Desktop Reserved Sidebar */}
       <aside className="hidden md:block w-[250px] shrink-0 border-r border-[var(--border)] h-screen sticky top-0 print:hidden shadow-2xs">
         {sidebarContent}

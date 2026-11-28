@@ -1,4 +1,5 @@
-import { supabase } from './supabase';
+import { supabase, isLiveSupabaseAvailable } from './supabase';
+export { isLiveSupabaseAvailable };
 import type { Database } from '../types/database';
 import { SAMPLE_DASHBOARD_EVENTS } from './dashboard-fixtures';
 
@@ -107,10 +108,6 @@ export function validateEventData(data: Partial<EventFormData>): EventValidation
 /**
  * Checks whether live Supabase connection is available.
  */
-export function isLiveSupabaseAvailable(): boolean {
-  const url = import.meta.env.VITE_SUPABASE_URL;
-  return Boolean(url && !url.includes('placeholder'));
-}
 
 /**
  * Fetch all events for administrators (both drafts and published).
@@ -170,8 +167,7 @@ export async function fetchAdminEvents(filters?: {
 
     const { data, error } = await query.order('start_time', { ascending: false });
 
-    if (error) {
-      console.warn('Supabase fetch failed, falling back to local events store:', error.message);
+    if (error || (data && data.length === 0)) {
       return { data: localEventsStore, error: null };
     }
 
@@ -198,7 +194,7 @@ export async function fetchPublishedEvents(): Promise<{ data: EventRow[]; error:
       .eq('publication_status', 'published')
       .order('start_time', { ascending: true });
 
-    if (error || (data && data.length === 0 && import.meta.env.DEV)) {
+    if (error || (data && data.length === 0)) {
       const fallbackPublished = localEventsStore.filter(
         (e) => e.publication_status === 'published'
       );

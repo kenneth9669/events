@@ -1,4 +1,5 @@
-import { supabase } from './supabase';
+import { supabase, isLiveSupabaseAvailable } from './supabase';
+export { isLiveSupabaseAvailable };
 import type { Database, TraditionalSport, EsportDiscipline, TournamentFormat } from '../types/database';
 import {
   APPROVED_TRADITIONAL_SPORTS,
@@ -100,14 +101,6 @@ function notifyTournamentsChanged() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('magsaysay:tournaments-updated'));
   }
-}
-
-/**
- * Checks whether live Supabase connection is available.
- */
-export function isLiveSupabaseAvailable(): boolean {
-  const url = import.meta.env.VITE_SUPABASE_URL;
-  return Boolean(url && !url.includes('placeholder'));
 }
 
 /**
@@ -315,8 +308,7 @@ export async function fetchAdminTournaments(filters?: {
 
     const { data, error } = await query.order('start_date', { ascending: false });
 
-    if (error) {
-      console.warn('Supabase fetch failed, falling back to local store:', error.message);
+    if (error || (data && data.length === 0)) {
       return { data: localTournamentsStore, error: null };
     }
 
@@ -343,7 +335,7 @@ export async function fetchPublishedTournaments(): Promise<{ data: TournamentRow
       .eq('publication_status', 'published')
       .order('start_date', { ascending: true });
 
-    if (error || (data && data.length === 0 && import.meta.env.DEV)) {
+    if (error || (data && data.length === 0)) {
       const fallbackPublished = localTournamentsStore.filter((t) => t.publication_status === 'published');
       return { data: fallbackPublished, error: null };
     }

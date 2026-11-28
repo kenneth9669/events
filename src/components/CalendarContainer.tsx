@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase, isLiveSupabaseAvailable } from '../lib/supabase';
 import {
   mapEventToCalendarEntry,
   mapTournamentToCalendarEntry,
@@ -27,8 +27,7 @@ export const CalendarContainer: React.FC = () => {
     setErrorMessage(null);
 
     try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-      const isPlaceholder = !supabaseUrl || supabaseUrl.includes('placeholder');
+      const isPlaceholder = !isLiveSupabaseAvailable();
 
       if (isPlaceholder) {
         if (import.meta.env.DEV) {

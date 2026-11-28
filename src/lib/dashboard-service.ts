@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { supabase, isLiveSupabaseAvailable } from './supabase';
 import { calculateRetentionStatus, DAY_20_REMINDER_MESSAGE, type RetentionStatus } from './retention';
 import { intervalsOverlap, calculateEndTime } from './schedule-conflict';
 import { fetchAdminEvents } from './events-service';
@@ -120,8 +120,7 @@ export interface DashboardData {
  * Fetches dashboard operational datasets from Supabase or development fixtures.
  */
 export async function fetchDashboardData(): Promise<DashboardData> {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-  const isPlaceholder = !supabaseUrl || supabaseUrl.includes('placeholder');
+  const isPlaceholder = !isLiveSupabaseAvailable();
 
   if (isPlaceholder) {
     if (import.meta.env.DEV) {
