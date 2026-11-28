@@ -343,7 +343,7 @@ export async function fetchPublishedTournaments(): Promise<{ data: TournamentRow
       .eq('publication_status', 'published')
       .order('start_date', { ascending: true });
 
-    if (error) {
+    if (error || (data && data.length === 0 && import.meta.env.DEV)) {
       const fallbackPublished = localTournamentsStore.filter((t) => t.publication_status === 'published');
       return { data: fallbackPublished, error: null };
     }

@@ -198,7 +198,7 @@ export async function fetchPublishedEvents(): Promise<{ data: EventRow[]; error:
       .eq('publication_status', 'published')
       .order('start_time', { ascending: true });
 
-    if (error) {
+    if (error || (data && data.length === 0 && import.meta.env.DEV)) {
       const fallbackPublished = localEventsStore.filter(
         (e) => e.publication_status === 'published'
       );

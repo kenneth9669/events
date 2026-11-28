@@ -2,6 +2,26 @@
 
 All notable changes to the Magsaysay Events & Tournament Management System are documented here.
 
+## [Homepage Unified Search & Tournament Fix] - 2026-11-29 — Public Homepage Tournament Search Fix
+
+### Added & Resolved
+- **Homepage Unified Search Engine (`searchPublicPortal`):**
+  - Resolved root cause where the public homepage search bar previously called `onNavigateTab('events', query)`, redirecting exclusively to community events and excluding all tournament championships.
+  - Implemented `searchPublicPortal()` in `src/lib/public-portal-service.ts` providing unified, cross-domain searching across all published community events and tournaments simultaneously.
+  - Searches comprehensive tournament fields: tournament title, sport/esport discipline, discipline category (`sports` / `esports`), format (`single_elimination`, `double_elimination`, `round_robin`, `league`), venue name, venue address, rules/descriptions, participating team names & organizations, and champion/runner-up names.
+  - Preserved full event-search capabilities across event title, description, category, and venue.
+- **Interactive Homepage Search Results Interface (`src/components/public/PublicHome.tsx`):**
+  - Integrated interactive search results section displayed directly on the homepage below the hero banner when a search query is active.
+  - Clear item identification with distinctive visual badges (`COMMUNITY EVENT` [Teal], `SPORTS TOURNAMENT` [Amber], `ESPORTS TOURNAMENT` [Purple]), schedule dates, venue location, and click-to-view details modal handlers.
+  - Interactive category filter tabs on active searches: `All Results (X)`, `Events (X)`, `Traditional Sports (X)`, and `Esports (X)` with real-time reactive counts.
+  - Friendly empty state when no activities match, with search tips and single-click "Clear Search" or directory browse shortcuts.
+  - Input field clear button (`X`) and mobile/desktop responsive design verified with zero horizontal overflow.
+- **Automated Verification:**
+  - Automated Chrome DevTools Protocol test suite (`test/homepage-tournament-search-test.mjs`): 9/9 test cases passed (100%).
+  - Full responsive 14-viewport test suite (`test/responsive-viewport-validation.mjs`): 336/336 checks passed (100%).
+  - TypeScript strict compilation: 0 errors (`npx tsc -b`).
+  - Production build: Clean build (`npm run build`).
+
 ## [Responsive Design & Vercel Production Redeployment] - 2026-11-29 — Full Responsive Optimization & Production Redeployment
 
 ### Added & Resolved

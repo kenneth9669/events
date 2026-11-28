@@ -26,8 +26,14 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
   const [isDetailOpen, setIsDetailOpen] = useState<boolean>(false);
 
   useEffect(() => {
+    if (initialSearchQuery !== undefined) {
+      setSearchQuery(initialSearchQuery);
+    }
+  }, [initialSearchQuery]);
+
+  useEffect(() => {
     loadTournaments();
-  }, [selectedCategory, selectedDiscipline, selectedFormat, selectedStatus]);
+  }, [selectedCategory, selectedDiscipline, selectedFormat, selectedStatus, searchQuery]);
 
   const loadTournaments = async () => {
     setIsLoading(true);

@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "node test/migration-consistency.mjs && node test/scheduled-end-time-trigger.mjs && node test/admin-provisioning-id-regression.mjs",
-    "test:responsive": "node test/responsive-viewport-validation.mjs"
+    "test:responsive": "node test/responsive-viewport-validation.mjs",
+    "test:homepage-search": "node test/homepage-tournament-search-test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

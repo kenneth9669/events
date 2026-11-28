@@ -448,17 +448,168 @@ export async function fetchPublicTournaments(filters?: PublicTournamentFilters):
 
   if (filters?.searchQuery && filters.searchQuery.trim()) {
     const q = filters.searchQuery.toLowerCase().trim();
-    tournaments = tournaments.filter(
-      (t) =>
-        t.title.toLowerCase().includes(q) ||
-        t.sport_type.toLowerCase().includes(q) ||
-        (t.rules && t.rules.toLowerCase().includes(q)) ||
-        (t.champion_team_name && t.champion_team_name.toLowerCase().includes(q))
-    );
+    tournaments = tournaments.filter((t) => {
+      const titleMatch = t.title.toLowerCase().includes(q);
+      const sportMatch = t.sport_type.toLowerCase().includes(q);
+      const disciplineMatch = t.discipline_category.toLowerCase().includes(q);
+      const formatMatch = t.format.toLowerCase().replace('_', ' ').includes(q);
+      const rulesMatch = t.rules ? t.rules.toLowerCase().includes(q) : false;
+      const venueMatch = t.venue_name ? t.venue_name.toLowerCase().includes(q) : false;
+      const addressMatch = t.venue_address ? t.venue_address.toLowerCase().includes(q) : false;
+      const championMatch = t.champion_team_name ? t.champion_team_name.toLowerCase().includes(q) : false;
+      const runnerUpMatch = t.runner_up_team_name ? t.runner_up_team_name.toLowerCase().includes(q) : false;
+      const statusMatch = t.status.toLowerCase().includes(q);
+
+      const tournTeams = allTeams.filter((tm) => tm.tournament_id === t.id);
+      const teamsMatch = tournTeams.some(
+        (tm) =>
+          tm.name.toLowerCase().includes(q) ||
+          (tm.organization && tm.organization.toLowerCase().includes(q))
+      );
+
+      return (
+        titleMatch ||
+        sportMatch ||
+        disciplineMatch ||
+        formatMatch ||
+        rulesMatch ||
+        venueMatch ||
+        addressMatch ||
+        championMatch ||
+        runnerUpMatch ||
+        statusMatch ||
+        teamsMatch
+      );
+    });
   }
 
   tournaments.sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
   return tournaments;
+}
+
+export interface UnifiedSearchResult {
+  type: 'event' | 'tournament';
+  id: string;
+  title: string;
+  category: 'event' | 'sports' | 'esports';
+  categoryLabel: string;
+  sportType?: string;
+  format?: string;
+  venueName: string;
+  startDate: string;
+  endDate?: string | null;
+  status: string;
+  description?: string | null;
+  teamsCount?: number;
+  championName?: string | null;
+  eventData?: EventRow;
+  tournamentData?: PublicTournamentItem;
+}
+
+/**
+ * Executes a unified search across all published community events and tournaments.
+ * Matches title, description/rules, sport, category, format, venue, teams, and champions.
+ */
+export async function searchPublicPortal(
+  query: string,
+  categoryFilter: 'all' | 'events' | 'sports' | 'esports' = 'all'
+): Promise<UnifiedSearchResult[]> {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+
+  const [events, tournaments] = await Promise.all([
+    fetchPublicEvents(),
+    fetchPublicTournaments(),
+  ]);
+
+  const allTeams = getLocalTeamsStore();
+
+  const matchingEvents: UnifiedSearchResult[] = events
+    .filter((e) => {
+      const titleMatch = e.title.toLowerCase().includes(q);
+      const descMatch = e.description ? e.description.toLowerCase().includes(q) : false;
+      const catMatch = e.category.toLowerCase().includes(q);
+      const venueMatch = e.venue_name ? e.venue_name.toLowerCase().includes(q) : false;
+      const statusMatch = e.status.toLowerCase().includes(q);
+      return titleMatch || descMatch || catMatch || venueMatch || statusMatch;
+    })
+    .map((e) => ({
+      type: 'event',
+      id: e.id,
+      title: e.title,
+      category: 'event',
+      categoryLabel: e.category,
+      venueName: e.venue_name,
+      startDate: e.start_time,
+      endDate: e.end_time,
+      status: e.status,
+      description: e.description,
+      eventData: e,
+    }));
+
+  const matchingTournaments: UnifiedSearchResult[] = tournaments
+    .filter((t) => {
+      const titleMatch = t.title.toLowerCase().includes(q);
+      const sportMatch = t.sport_type.toLowerCase().includes(q);
+      const disciplineMatch = t.discipline_category.toLowerCase().includes(q);
+      const formatMatch = t.format.toLowerCase().replace('_', ' ').includes(q);
+      const rulesMatch = t.rules ? t.rules.toLowerCase().includes(q) : false;
+      const venueMatch = t.venue_name ? t.venue_name.toLowerCase().includes(q) : false;
+      const addressMatch = t.venue_address ? t.venue_address.toLowerCase().includes(q) : false;
+      const championMatch = t.champion_team_name ? t.champion_team_name.toLowerCase().includes(q) : false;
+      const runnerUpMatch = t.runner_up_team_name ? t.runner_up_team_name.toLowerCase().includes(q) : false;
+      const statusMatch = t.status.toLowerCase().includes(q);
+
+      const tournTeams = allTeams.filter((tm) => tm.tournament_id === t.id);
+      const teamsMatch = tournTeams.some(
+        (tm) =>
+          tm.name.toLowerCase().includes(q) ||
+          (tm.organization && tm.organization.toLowerCase().includes(q))
+      );
+
+      return (
+        titleMatch ||
+        sportMatch ||
+        disciplineMatch ||
+        formatMatch ||
+        rulesMatch ||
+        venueMatch ||
+        addressMatch ||
+        championMatch ||
+        runnerUpMatch ||
+        statusMatch ||
+        teamsMatch
+      );
+    })
+    .map((t) => ({
+      type: 'tournament',
+      id: t.id,
+      title: t.title,
+      category: t.discipline_category,
+      categoryLabel: t.discipline_category === 'esports' ? 'Esports' : 'Traditional Sports',
+      sportType: t.sport_type,
+      format: t.format,
+      venueName: t.venue_name,
+      startDate: t.start_date,
+      endDate: t.end_date,
+      status: t.status,
+      description: t.rules,
+      teamsCount: t.teams_count,
+      championName: t.champion_team_name,
+      tournamentData: t,
+    }));
+
+  let combined = [...matchingTournaments, ...matchingEvents];
+
+  if (categoryFilter === 'events') {
+    combined = combined.filter((r) => r.type === 'event');
+  } else if (categoryFilter === 'sports') {
+    combined = combined.filter((r) => r.type === 'tournament' && r.category === 'sports');
+  } else if (categoryFilter === 'esports') {
+    combined = combined.filter((r) => r.type === 'tournament' && r.category === 'esports');
+  }
+
+  return combined;
 }
 
 /**
