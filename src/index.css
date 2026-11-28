@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-elevated: var(--surface-elevated);
+  --color-primary-text: var(--text-primary);
+  --color-muted-text: var(--text-muted);
+  --color-border: var(--border);
+}
+
+:root {
+  /* Swiss Grid & Scorecard Theme: Light Mode (Default) */
+  --canvas: #FFFFFF;
+  --surface: #F9FAFB;
+  --surface-elevated: #FFFFFF;
+  --text-primary: #09090B;
+  --text-muted: #71717A;
+  --border: #E4E4E7;
+  --primary-accent: #1D4ED8;
+
+  /* Category Accents (Light) */
+  --accent-event: #1D4ED8;
+  --accent-event-bg: #EFF6FF;
+  --accent-event-border: #BFDBFE;
+
+  --accent-sports: #15803D;
+  --accent-sports-bg: #F0FDF4;
+  --accent-sports-border: #BBF7D0;
+
+  --accent-esports: #6D28D9;
+  --accent-esports-bg: #FAF5FF;
+  --accent-esports-border: #E9D5FF;
+
+  /* Status Colors (Light) */
+  --status-scheduled-bg: #F4F4F5;
+  --status-scheduled-text: #52525B;
+  --status-scheduled-border: #E4E4E7;
+
+  --status-ongoing-bg: #FEF3C7;
+  --status-ongoing-text: #92400E;
+  --status-ongoing-border: #FDE68A;
+  --status-ongoing-dot: #D97706;
+
+  --status-completed-bg: #FFFFFF;
+  --status-completed-text: #71717A;
+  --status-completed-border: #E4E4E7;
+
+  /* Aliases for admin and modal components */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-elevated: var(--surface-elevated);
+  --color-primary-text: var(--text-primary);
+  --color-muted-text: var(--text-muted);
+  --color-border: var(--border);
+}
+
+.dark {
+  /* Swiss Grid & Scorecard Theme: Dark Mode */
+  --canvas: #09090B;
+  --surface: #121215;
+  --surface-elevated: #18181B;
+  --text-primary: #FAFAFA;
+  --text-muted: #A1A1AA;
+  --border: #27272A;
+  --primary-accent: #3B82F6;
+
+  /* Category Accents (Dark) */
+  --accent-event: #60A5FA;
+  --accent-event-bg: #172554;
+  --accent-event-border: #1E3A8A;
+
+  --accent-sports: #4ADE80;
+  --accent-sports-bg: #052E16;
+  --accent-sports-border: #14532D;
+
+  --accent-esports: #A78BFA;
+  --accent-esports-bg: #2E1065;
+  --accent-esports-border: #581C87;
+
+  /* Status Colors (Dark) */
+  --status-scheduled-bg: #18181B;
+  --status-scheduled-text: #A1A1AA;
+  --status-scheduled-border: #27272A;
+
+  --status-ongoing-bg: #451A03;
+  --status-ongoing-text: #FDE68A;
+  --status-ongoing-border: #78350F;
+  --status-ongoing-dot: #F59E0B;
+
+  --status-completed-bg: #121215;
+  --status-completed-text: #71717A;
+  --status-completed-border: #27272A;
+
+  /* Aliases for admin and modal components */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-elevated: var(--surface-elevated);
+  --color-primary-text: var(--text-primary);
+  --color-muted-text: var(--text-muted);
+  --color-border: var(--border);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  /* Scorecard & Tabular Numerals utility */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Swiss Micro-Label convention: 11px uppercase bold 0.08em tracking */
+  .micro-label {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Print Media Styles: Clean, Multi-Page Tournament Records */
+@media print {
+  @page {
+    margin: 12mm 10mm;
+    size: auto;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr, .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+}

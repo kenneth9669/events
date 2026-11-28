@@ -1,0 +1,50 @@
+# Supabase Configuration for Magsaysay City Events & Tournament Management System
+# Architecture Option 4C: Custom Edge Gateway + Supabase PostgREST RLS + Native Asymmetric JWT Signing
+project_id = "magsaysaycity"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["https://localhost:3000"]
+jwt_expiry = 900 # 15-minute access token expiry (Option 4C)
+enable_signup = false
+enable_anonymous_sign_ins = true
+minimum_password_length = 8
+
+# OPTION 4C DIRECT GOTRUE PASSWORD BYPASS PREVENTION:
+# Disable GoTrue email/password authentication entirely to block /auth/v1/token?grant_type=password.
+# In local Supabase CLI config, set enable_signup = false and disable email provider.
+# In hosted Supabase Dashboard/Management API, set GOTRUE_EXTERNAL_EMAIL_ENABLED=false.
+# All administrator authentication routes strictly through custom Edge Gateway (/admin-login).
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+enable_passwords = false
+
+# GoTrue Authentication Hook (custom_access_token)
+# Preserved for backward compatibility and token issuance boundaries
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.buckets.event-posters]
+public = false
+
+[storage.buckets.team-logos]
+public = false

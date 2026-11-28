@@ -1,0 +1,97 @@
+import type { CalendarEntry } from './calendar-mapper';
+
+const now = new Date();
+const currentYear = now.getFullYear();
+const currentMonth = now.getMonth();
+const currentDay = now.getDate();
+
+export const SAMPLE_CALENDAR_ENTRIES: CalendarEntry[] = [
+  {
+    id: 'event-fixture-1',
+    sourceType: 'event',
+    title: 'Magsaysay City Agro-Industrial Fair 2026',
+    category: 'event',
+    categoryLabel: 'City Festival',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    startTime: new Date(currentYear, currentMonth, currentDay, 8, 0),
+    endTime: new Date(currentYear, currentMonth, currentDay + 2, 18, 0),
+    venueName: 'Magsaysay Municipal Plaza',
+    description: 'Annual showcase of local agriculture, small businesses, culinary specialties, and artisan handicrafts.',
+  },
+  {
+    id: 'match-fixture-1',
+    sourceType: 'match',
+    title: 'Inter-Barangay Basketball Cup: Brgy. Central vs Brgy. San Isidro',
+    category: 'sports',
+    categoryLabel: 'Basketball Match',
+    status: 'scheduled',
+    statusLabel: 'Scheduled',
+    startTime: new Date(currentYear, currentMonth, currentDay, 15, 30),
+    endTime: new Date(currentYear, currentMonth, currentDay, 17, 30),
+    venueName: 'Magsaysay City Gymnasium',
+    details: {
+      roundNumber: 2,
+      matchNumber: 5,
+      teams: 'Barangay Central vs Barangay San Isidro',
+      venueAddress: 'Rizal St., Poblacion',
+      format: 'BEST OF 3',
+    },
+    description: 'Quarterfinal Game 1 of the Men\'s Senior Division.',
+  },
+  {
+    id: 'match-fixture-2',
+    sourceType: 'match',
+    title: 'City Esports Showdown: Team Omega vs Falcon Strike',
+    category: 'esports',
+    categoryLabel: 'Mobile Legends Match',
+    status: 'completed',
+    statusLabel: 'Completed',
+    startTime: new Date(currentYear, currentMonth, currentDay - 1, 13, 0),
+    endTime: new Date(currentYear, currentMonth, currentDay - 1, 15, 0),
+    venueName: 'Youth Cyber Hub',
+    details: {
+      teams: 'Team Omega vs Falcon Strike',
+      score: '2 - 0',
+      format: 'BEST OF 3',
+      roundNumber: 1,
+      matchNumber: 2,
+    },
+    description: 'Group Stage elimination match streamed live at the Youth Cyber Hub.',
+  },
+  {
+    id: 'tournament-fixture-1',
+    sourceType: 'tournament',
+    title: 'Magsaysay Mayor\'s Cup Volleyball Open',
+    category: 'sports',
+    categoryLabel: 'Volleyball',
+    status: 'scheduled',
+    statusLabel: 'Scheduled',
+    startTime: new Date(currentYear, currentMonth, currentDay + 3, 9, 0),
+    endTime: new Date(currentYear, currentMonth, currentDay + 6, 17, 0),
+    venueName: 'Magsaysay Sports Complex Court B',
+    details: {
+      format: 'ROUND ROBIN',
+    },
+    description: 'Open to all recognized barangay sports clubs and collegiate teams.',
+  },
+  {
+    id: 'match-fixture-3',
+    sourceType: 'match',
+    title: 'Call of Duty: Mobile Battle Arena: Ghost Squad vs Shadow Unit',
+    category: 'esports',
+    categoryLabel: 'CODM Match',
+    status: 'scheduled',
+    statusLabel: 'Scheduled',
+    startTime: new Date(currentYear, currentMonth, currentDay + 1, 19, 0),
+    endTime: new Date(currentYear, currentMonth, currentDay + 1, 21, 0),
+    venueName: 'Online / Esports Broadcast Stream',
+    details: {
+      teams: 'Ghost Squad vs Shadow Unit',
+      format: 'BEST OF 5',
+      roundNumber: 3,
+      matchNumber: 8,
+    },
+    description: 'Semifinals match for the City Esports Championship.',
+  },
+];
