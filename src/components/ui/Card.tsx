@@ -18,7 +18,7 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`${bgClass} border border-[var(--border)] rounded-[4px] p-4 sm:p-5 transition-colors ${className}`}
+      className={`${bgClass} border border-[var(--border)] rounded-lg p-4 sm:p-5 lg:p-6 transition-all shadow-xs ${className}`}
       {...props}
     >
       {children}
@@ -32,7 +32,7 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   ...props
 }) => {
   return (
-    <div className={`pb-3 mb-3 border-b border-[var(--border)] ${className}`} {...props}>
+    <div className={`pb-3.5 mb-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${className}`} {...props}>
       {children}
     </div>
   );
@@ -45,7 +45,7 @@ export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
 }) => {
   return (
     <h3
-      className={`text-sm sm:text-base font-bold text-[var(--text-primary)] font-heading tracking-tight ${className}`}
+      className={`text-base sm:text-lg font-bold text-[var(--text-primary)] font-heading tracking-tight ${className}`}
       {...props}
     >
       {children}

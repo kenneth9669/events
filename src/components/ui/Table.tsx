@@ -6,8 +6,8 @@ export const Table: React.FC<React.TableHTMLAttributes<HTMLTableElement>> = ({
   ...props
 }) => {
   return (
-    <div className="w-full overflow-x-auto border border-[var(--border)] rounded-[4px]">
-      <table className={`w-full text-left text-xs border-collapse ${className}`} {...props}>
+    <div className="w-full overflow-x-auto border border-[var(--border)] rounded-lg shadow-xs">
+      <table className={`w-full text-left text-xs sm:text-sm border-collapse ${className}`} {...props}>
         {children}
       </table>
     </div>
@@ -21,7 +21,7 @@ export const TableHeader: React.FC<React.HTMLAttributes<HTMLTableSectionElement>
 }) => {
   return (
     <thead
-      className={`bg-[var(--surface)] text-[var(--text-muted)] border-b border-[var(--border)] font-semibold micro-label ${className}`}
+      className={`bg-[var(--surface-elevated)] text-[var(--text-muted)] border-b border-[var(--border)] font-semibold uppercase text-[11px] tracking-wider ${className}`}
       {...props}
     >
       {children}
@@ -36,7 +36,7 @@ export const TableBody: React.FC<React.HTMLAttributes<HTMLTableSectionElement>> 
 }) => {
   return (
     <tbody
-      className={`divide-y divide-[var(--border)] bg-[var(--canvas)] text-[var(--text-primary)] ${className}`}
+      className={`divide-y divide-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] ${className}`}
       {...props}
     >
       {children}
@@ -51,7 +51,7 @@ export const TableRow: React.FC<React.HTMLAttributes<HTMLTableRowElement>> = ({
 }) => {
   return (
     <tr
-      className={`hover:bg-[var(--surface)]/70 transition-colors ${className}`}
+      className={`hover:bg-[var(--canvas)]/80 transition-colors ${className}`}
       {...props}
     >
       {children}
@@ -65,7 +65,7 @@ export const TableHead: React.FC<React.ThHTMLAttributes<HTMLTableCellElement>> =
   ...props
 }) => {
   return (
-    <th className={`px-3 py-2.5 font-semibold text-[var(--text-muted)] ${className}`} {...props}>
+    <th className={`px-4 py-3 sm:px-5 sm:py-3.5 font-semibold text-[var(--text-muted)] select-none ${className}`} {...props}>
       {children}
     </th>
   );
@@ -77,7 +77,7 @@ export const TableCell: React.FC<React.TdHTMLAttributes<HTMLTableCellElement>> =
   ...props
 }) => {
   return (
-    <td className={`px-3 py-2.5 text-[var(--text-primary)] align-middle ${className}`} {...props}>
+    <td className={`px-4 py-3.5 sm:px-5 sm:py-4 text-[var(--text-primary)] align-middle ${className}`} {...props}>
       {children}
     </td>
   );

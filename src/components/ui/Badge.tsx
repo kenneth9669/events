@@ -16,7 +16,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label, classNa
   if (norm === 'ongoing' || norm === 'in_progress') {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11px] font-semibold border bg-[var(--status-ongoing-bg)] text-[var(--status-ongoing-text)] border-[var(--status-ongoing-border)] tracking-tight ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-[var(--status-ongoing-bg)] text-[var(--status-ongoing-text)] border-[var(--status-ongoing-border)] tracking-tight shadow-xs ${className}`}
       >
         <span
           className="w-1.5 h-1.5 rounded-full animate-pulse shrink-0"
@@ -30,7 +30,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label, classNa
   if (norm === 'completed') {
     return (
       <span
-        className={`inline-flex items-center px-2 py-0.5 rounded-[4px] text-[11px] font-medium border bg-[var(--status-completed-bg)] text-[var(--status-completed-text)] border-[var(--status-completed-border)] tracking-tight ${className}`}
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[var(--status-completed-bg)] text-[var(--status-completed-text)] border-[var(--status-completed-border)] tracking-tight ${className}`}
       >
         {displayLabel}
       </span>
@@ -40,7 +40,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label, classNa
   // Default: Scheduled (Neutral gray)
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-[4px] text-[11px] font-medium border bg-[var(--status-scheduled-bg)] text-[var(--status-scheduled-text)] border-[var(--status-scheduled-border)] tracking-tight ${className}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[var(--status-scheduled-bg)] text-[var(--status-scheduled-text)] border-[var(--status-scheduled-border)] tracking-tight ${className}`}
     >
       {displayLabel}
     </span>
@@ -80,7 +80,7 @@ export const CategoryBadge: React.FC<CategoryBadgeProps> = ({
   return (
     <span
       style={{ backgroundColor: bg, color: text, borderColor: border }}
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[11px] font-semibold border tracking-tight ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border tracking-tight shadow-2xs ${className}`}
     >
       {icon && <span className="shrink-0">{icon}</span>}
       <span>{displayLabel}</span>

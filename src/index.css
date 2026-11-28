@@ -17,41 +17,51 @@
 }
 
 :root {
-  /* Swiss Grid & Scorecard Theme: Light Mode (Default) */
-  --canvas: #FFFFFF;
-  --surface: #F9FAFB;
+  /* Magsaysay Civic Design System: Calm, Approachable Light Mode */
+  --canvas: #FAFAFA;
+  --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
-  --text-primary: #09090B;
-  --text-muted: #71717A;
-  --border: #E4E4E7;
-  --primary-accent: #1D4ED8;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+  --border-subtle: #F1F5F9;
+  --primary-accent: #2563EB;
 
-  /* Category Accents (Light) */
-  --accent-event: #1D4ED8;
+  /* Category Accents (Calm & Balanced) */
+  --accent-event: #2563EB;
   --accent-event-bg: #EFF6FF;
-  --accent-event-border: #BFDBFE;
+  --accent-event-border: #DBEAFE;
 
-  --accent-sports: #15803D;
-  --accent-sports-bg: #F0FDF4;
-  --accent-sports-border: #BBF7D0;
+  --accent-sports: #059669;
+  --accent-sports-bg: #ECFDF5;
+  --accent-sports-border: #A7F3D0;
 
-  --accent-esports: #6D28D9;
-  --accent-esports-bg: #FAF5FF;
-  --accent-esports-border: #E9D5FF;
+  --accent-esports: #7C3AED;
+  --accent-esports-bg: #F5F3FF;
+  --accent-esports-border: #DDD6FE;
 
-  /* Status Colors (Light) */
-  --status-scheduled-bg: #F4F4F5;
-  --status-scheduled-text: #52525B;
-  --status-scheduled-border: #E4E4E7;
+  /* Status Colors (Subtle & Restrained) */
+  --status-scheduled-bg: #F1F5F9;
+  --status-scheduled-text: #475569;
+  --status-scheduled-border: #E2E8F0;
 
   --status-ongoing-bg: #FEF3C7;
   --status-ongoing-text: #92400E;
   --status-ongoing-border: #FDE68A;
   --status-ongoing-dot: #D97706;
 
-  --status-completed-bg: #FFFFFF;
-  --status-completed-text: #71717A;
-  --status-completed-border: #E4E4E7;
+  --status-completed-bg: #F8FAFC;
+  --status-completed-text: #64748B;
+  --status-completed-border: #E2E8F0;
+
+  /* Standard Spacing Scale */
+  --space-2xs: 0.25rem;  /* 4px */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 0.75rem;   /* 12px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
 
   /* Aliases for admin and modal components */
   --color-canvas: var(--canvas);
@@ -64,41 +74,42 @@
 }
 
 .dark {
-  /* Swiss Grid & Scorecard Theme: Dark Mode */
-  --canvas: #09090B;
-  --surface: #121215;
-  --surface-elevated: #18181B;
-  --text-primary: #FAFAFA;
-  --text-muted: #A1A1AA;
-  --border: #27272A;
+  /* Magsaysay Civic Design System: Deep Obsidian Dark Mode */
+  --canvas: #090D16;
+  --surface: #111827;
+  --surface-elevated: #1F2937;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border: #334155;
+  --border-subtle: #1E293B;
   --primary-accent: #3B82F6;
 
-  /* Category Accents (Dark) */
+  /* Category Accents (Dark Calm) */
   --accent-event: #60A5FA;
   --accent-event-bg: #172554;
   --accent-event-border: #1E3A8A;
 
-  --accent-sports: #4ADE80;
-  --accent-sports-bg: #052E16;
-  --accent-sports-border: #14532D;
+  --accent-sports: #34D399;
+  --accent-sports-bg: #064E3B;
+  --accent-sports-border: #065F46;
 
   --accent-esports: #A78BFA;
   --accent-esports-bg: #2E1065;
-  --accent-esports-border: #581C87;
+  --accent-esports-border: #4C1D95;
 
-  /* Status Colors (Dark) */
-  --status-scheduled-bg: #18181B;
-  --status-scheduled-text: #A1A1AA;
-  --status-scheduled-border: #27272A;
+  /* Status Colors (Dark Restrained) */
+  --status-scheduled-bg: #1E293B;
+  --status-scheduled-text: #94A3B8;
+  --status-scheduled-border: #334155;
 
   --status-ongoing-bg: #451A03;
   --status-ongoing-text: #FDE68A;
   --status-ongoing-border: #78350F;
   --status-ongoing-dot: #F59E0B;
 
-  --status-completed-bg: #121215;
-  --status-completed-text: #71717A;
-  --status-completed-border: #27272A;
+  --status-completed-bg: #111827;
+  --status-completed-text: #94A3B8;
+  --status-completed-border: #334155;
 
   /* Aliases for admin and modal components */
   --color-canvas: var(--canvas);

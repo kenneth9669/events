@@ -1,8 +1,9 @@
 import React from 'react';
 import {
-  X, Calendar, Clock, MapPin, Trophy, Gamepad2, Sparkles, AlertTriangle
+  X, Calendar, Clock, MapPin, Trophy, Sparkles, AlertTriangle
 } from 'lucide-react';
 import type { UnifiedCalendarEntry } from '../../lib/public-portal-service';
+import { CalendarItemLogo } from '../ui/CalendarItemLogo';
 
 interface CalendarEntryDetailModalProps {
   isOpen: boolean;
@@ -46,22 +47,8 @@ export const CalendarEntryDetailModal: React.FC<CalendarEntryDetailModalProps> =
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className={`p-2 rounded border ${
-              entry.category === 'esports'
-                ? 'bg-[var(--accent-esports)]/10 text-[var(--accent-esports)] border-[var(--accent-esports)]/30'
-                : entry.category === 'sports'
-                ? 'bg-[var(--accent-sports)]/10 text-[var(--accent-sports)] border-[var(--accent-sports)]/30'
-                : 'bg-[var(--accent-event)]/10 text-[var(--accent-event)] border-[var(--accent-event)]/30'
-            }`}>
-              {entry.category === 'esports' ? (
-                <Gamepad2 className="w-5 h-5" />
-              ) : entry.category === 'sports' ? (
-                <Trophy className="w-5 h-5" />
-              ) : (
-                <Sparkles className="w-5 h-5" />
-              )}
-            </div>
+          <div className="flex items-center gap-3">
+            <CalendarItemLogo item={entry} size="md" showCategoryBadge />
 
             <div>
               <div className="flex items-center gap-2">

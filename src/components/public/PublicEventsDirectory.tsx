@@ -60,23 +60,23 @@ export const PublicEventsDirectory: React.FC<PublicEventsDirectoryProps> = ({
   const categories = ['all', 'Cultural', 'Civic', 'Sports', 'Environmental', 'Youth', 'Health'];
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 font-sans">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 font-sans">
       {/* Page Header */}
-      <div className="mb-6 space-y-1.5">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-event)]">
+      <div className="mb-8 space-y-2">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-event)]">
           <Sparkles className="w-4 h-4" />
           <span>Magsaysay Events Directory</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-heading tracking-tight">
           Community Events
         </h1>
-        <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-2xl font-mono">
-          Explore published cultural celebrations, forums, festivals, and community programs.
+        <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-2xl">
+          Explore published cultural celebrations, forums, festivals, and community programs across Magsaysay.
         </p>
       </div>
 
       {/* Search & Filters Bar */}
-      <div className="p-4 rounded-lg bg-[var(--surface)] border border-[var(--border)] mb-6 space-y-4 shadow-xs">
+      <div className="p-5 sm:p-6 rounded-xl bg-[var(--surface)] border border-[var(--border)] mb-8 space-y-4 shadow-xs">
         <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -85,24 +85,24 @@ export const PublicEventsDirectory: React.FC<PublicEventsDirectoryProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search event title, venue, category, or keywords..."
-              className="w-full pl-10 pr-4 py-2 text-xs rounded border border-[var(--border)] bg-[var(--canvas)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-hidden focus:border-[var(--primary-accent)] font-mono"
+              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm rounded-md border border-[var(--border)] bg-[var(--canvas)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-hidden focus:border-[var(--primary-accent)] shadow-xs transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value as any)}
-              className="px-3 py-2 text-xs rounded border border-[var(--border)] bg-[var(--canvas)] text-[var(--text-primary)] font-mono focus:outline-hidden focus:border-[var(--primary-accent)] cursor-pointer"
+              className="px-3.5 py-2.5 text-xs sm:text-sm rounded-md border border-[var(--border)] bg-[var(--canvas)] text-[var(--text-primary)] focus:outline-hidden focus:border-[var(--primary-accent)] cursor-pointer shadow-xs min-h-[40px]"
             >
               <option value="all">All Dates</option>
               <option value="today">Today</option>

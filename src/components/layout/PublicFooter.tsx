@@ -6,30 +6,30 @@ interface PublicFooterProps {
 
 export const PublicFooter: React.FC<PublicFooterProps> = ({ onAdminClick }) => {
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-6 text-xs text-[var(--text-muted)] transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <div className="font-bold text-[var(--text-primary)]">
-            Magsaysay Events & Tournaments
+    <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-8 sm:py-10 text-xs text-[var(--text-muted)] transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
+        <div className="text-center sm:text-left">
+          <div className="font-bold text-sm text-[var(--text-primary)]">
+            Magsaysay City Events & Tournaments
           </div>
-          <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
-            Community Events & Sports Championships &bull; Public Information Portal
+          <div className="text-xs text-[var(--text-muted)] mt-1">
+            Official Civic Information Portal &bull; Sports Championships &bull; Community Celebrations
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 micro-label text-[10px] text-[var(--text-muted)] text-center sm:text-right">
-          <span>Swiss Grid & Scorecard v1.0</span>
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-2 text-xs text-[var(--text-muted)] text-center sm:text-right">
+          <span>Public Information Portal</span>
           <span>&bull;</span>
-          <span>Accountless Public Access</span>
+          <span>Accountless Citizen Access</span>
           {onAdminClick && (
             <>
               <span>&bull;</span>
               <button
                 type="button"
                 onClick={onAdminClick}
-                className="hover:text-[var(--text-primary)] underline cursor-pointer"
+                className="font-medium text-[var(--primary-accent)] hover:underline cursor-pointer"
               >
-                Admin Workspace
+                Admin Gateway
               </button>
             </>
           )}

@@ -2,6 +2,29 @@
 
 All notable changes to the Magsaysay Events & Tournament Management System are documented here.
 
+## [UI-First Redesign & Calendar Logos] - 2026-11-29 — Calm Civic UI Redesign & Calendar Logo Improvement
+
+### Added & Resolved
+- **Calm, Welcoming Civic Design System:**
+  - Modernized color tokens in `src/index.css` using balanced, approachable slate and navy tones (`#FAFAFA` light canvas, `#090D16` dark canvas, `#0F172A` / `#F8FAFC` primary text) eliminating harsh contrast and abrasive borders.
+  - Refined category accent tokens for Community Events (civic blue), Sports Tournaments (emerald forest), and Esports (friendly violet).
+  - Established standardized spacing scale (`2xs` 4px through `2xl` 48px) and rounded tokens across all UI components (`Card`, `Button`, `Input`, `Select`, `Badge`, `Table`, `Dialog`, `Drawer`).
+  - Comfortable touch targets (`min-h-[38px]` to `min-h-[44px]`) and soft interactive focus rings across all buttons, dropdowns, and input fields.
+- **Calendar Visual Experience & Item Logos:**
+  - Replaced text-heavy calendar month cells with interactive `CalendarItemLogo` tokens displaying actual event/tournament artwork or distinct fallback category emblems with uppercase initials.
+  - Sized and aligned logos with wrapping layout; multi-item days (>3 items) display a compact overflow indicator (`+N`) preventing excessive cell height.
+  - Added accessible tooltips (`role="img"`, `aria-label`, `title`) so items are clearly identifiable without relying solely on color.
+- **Interactive Date Selection & Scheduled Activities Panel:**
+  - Clicking any calendar date cell highlights the selected date and renders a clear list of scheduled activities directly below the calendar in Month and Week views.
+  - Shows activity logo, title, category badge, schedule time, venue with pin, status pill, and details trigger.
+  - Includes friendly civic empty state when no activities are scheduled on the selected date.
+  - Integrated with Month, Week, and Day views with synchronized state.
+- **Automated Verification:**
+  - Automated Calendar Logo & UI test suite (`test/calendar-logo-and-ui-verify.mjs`): 8/8 tests passed (100%), verified 31 logo tokens, date selection, month/week/day views, dark mode, and 375px/320px zero-overflow.
+  - Comprehensive 14-viewport test suite (`test/responsive-viewport-validation.mjs`): 336/336 layout checks passed (100% across all 14 viewports: 320px to 1920px).
+  - TypeScript compilation: 0 errors (`npx tsc -b`).
+  - Production build: built cleanly (`npm run build`).
+
 ## [Homepage Unified Search & Tournament Fix] - 2026-11-29 — Public Homepage Tournament Search Fix
 
 ### Added & Resolved

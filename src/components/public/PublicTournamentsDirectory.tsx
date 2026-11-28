@@ -77,17 +77,17 @@ export const PublicTournamentsDirectory: React.FC<PublicTournamentsDirectoryProp
   const esportsDisciplines = ['Mobile Legends: Bang Bang', 'Call of Duty: Mobile', 'PUBG Mobile', 'Blood Strike'];
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 font-sans">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 font-sans">
       {/* Page Header */}
-      <div className="mb-6 space-y-1.5">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-sports)]">
+      <div className="mb-8 space-y-2">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-sports)]">
           <Trophy className="w-4 h-4" />
           <span>Magsaysay Competitive Championships</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-heading tracking-tight">
           Sports & Esports Tournaments
         </h1>
-        <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-2xl font-mono">
+        <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-2xl">
           Official league brackets, round robin tables, team fixtures, and championship results for traditional sports and competitive esports.
         </p>
       </div>

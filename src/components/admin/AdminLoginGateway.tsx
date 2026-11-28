@@ -66,20 +66,20 @@ export const AdminLoginGateway: React.FC<AdminLoginGatewayProps> = ({
       </div>
 
       {/* Login Card */}
-      <Card className="w-full max-w-md shadow-xs">
-        <CardHeader className="text-center pb-4">
+      <Card className="w-full max-w-md shadow-md rounded-xl p-6 sm:p-8">
+        <CardHeader className="text-center pb-4 mb-4">
           <Logo size="lg" className="justify-center mb-3" />
-          <div className="micro-label text-[10px] text-[var(--primary-accent)] font-bold tracking-[0.08em] mb-1">
+          <div className="text-[11px] font-bold text-[var(--primary-accent)] uppercase tracking-wider mb-1">
             ADMINISTRATOR ACCESS GATEWAY
           </div>
-          <CardTitle className="text-lg sm:text-xl">Administrator Verification</CardTitle>
-          <p className="text-xs text-[var(--text-muted)] mt-1">
+          <CardTitle className="text-xl sm:text-2xl">Administrator Verification</CardTitle>
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5">
             Access to the Magsaysay Operations Dashboard is restricted to verified administrative personnel.
           </p>
         </CardHeader>
 
         {errorMessage && (
-          <div className={`p-3 rounded-[4px] border text-xs mb-4 flex items-start gap-2 ${
+          <div className={`p-3.5 rounded-lg border text-xs sm:text-sm mb-4 flex items-start gap-2.5 ${
             isLocked
               ? 'bg-red-500/10 border-red-500/30 text-red-600 dark:text-red-400'
               : 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
@@ -89,7 +89,7 @@ export const AdminLoginGateway: React.FC<AdminLoginGatewayProps> = ({
               <div className="font-semibold">{isLocked ? 'Account Locked' : 'Authentication Error'}</div>
               <div>{errorMessage}</div>
               {isLocked && (
-                <div className="text-[11px] mt-1 text-red-500">
+                <div className="text-xs mt-1 text-red-500">
                   Account is locked for 30 minutes following 15 consecutive failed attempts. Contact a peer administrator for manual unlock.
                 </div>
               )}
@@ -99,18 +99,18 @@ export const AdminLoginGateway: React.FC<AdminLoginGatewayProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[var(--text-primary)] mb-1">
+            <label className="block text-xs sm:text-sm font-semibold text-[var(--text-primary)] mb-1.5">
               Administrator Email Address
             </label>
             <div className="relative">
-              <Mail className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-2.5 pointer-events-none" />
+              <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@magsaysaycity.gov.ph"
-                className="pl-8"
+                className="pl-10"
                 autoComplete="email"
                 disabled={isLoading}
               />
@@ -118,36 +118,38 @@ export const AdminLoginGateway: React.FC<AdminLoginGatewayProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[var(--text-primary)] mb-1">
+            <label className="block text-xs sm:text-sm font-semibold text-[var(--text-primary)] mb-1.5">
               Administrative Password
             </label>
             <div className="relative">
-              <Lock className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-2.5 pointer-events-none" />
+              <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="pl-8"
+                className="pl-10"
                 autoComplete="current-password"
                 disabled={isLoading}
               />
             </div>
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row gap-2">
+          <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
             <Button
               type="submit"
               variant="primary"
+              size="lg"
               className="w-full flex-1 justify-center"
               disabled={isLoading}
             >
-              {isLoading ? 'Verifying Gateway...' : 'Sign In to Admin Workspace'}
+              {isLoading ? 'Verifying Gateway...' : 'Sign In to Workspace'}
             </Button>
             <Button
               type="button"
               variant="secondary"
+              size="lg"
               onClick={onCancel}
               className="w-full sm:w-auto justify-center"
               disabled={isLoading}
@@ -157,8 +159,8 @@ export const AdminLoginGateway: React.FC<AdminLoginGatewayProps> = ({
           </div>
         </form>
 
-        <div className="mt-5 pt-3 border-t border-[var(--border)] text-center text-[10px] text-[var(--text-muted)]">
-          Argon2id password hashing &bull; ES256 native session tokens &bull; Zero GoTrue password exposure
+        <div className="mt-6 pt-4 border-t border-[var(--border)] text-center text-[11px] text-[var(--text-muted)]">
+          Argon2id password hashing &bull; ES256 session tokens &bull; Zero GoTrue password exposure
         </div>
       </Card>
     </div>

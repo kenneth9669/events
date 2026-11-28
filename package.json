@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node test/migration-consistency.mjs && node test/scheduled-end-time-trigger.mjs && node test/admin-provisioning-id-regression.mjs",
     "test:responsive": "node test/responsive-viewport-validation.mjs",
-    "test:homepage-search": "node test/homepage-tournament-search-test.mjs"
+    "test:homepage-search": "node test/homepage-tournament-search-test.mjs",
+    "test:calendar-logos": "node test/calendar-logo-and-ui-verify.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

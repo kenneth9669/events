@@ -88,6 +88,9 @@ export interface UnifiedCalendarEntry {
   venueName: string;
   venueAddress?: string;
   description?: string;
+  posterUrl?: string | null;
+  logoUrl?: string | null;
+  sportType?: string;
   tournamentId?: string;
   tournamentTitle?: string;
   details?: {
@@ -748,6 +751,8 @@ export async function fetchUnifiedCalendarEntries(
       isAllDay: false,
       venueName: ev.venue_name || 'Magsaysay City Venue',
       description: ev.description || undefined,
+      posterUrl: ev.poster_url || null,
+      logoUrl: ev.poster_url || null,
       details: {
         format: 'Community Event',
         venueAddress: ev.venue_name,
@@ -786,6 +791,7 @@ export async function fetchUnifiedCalendarEntries(
       venueName: venue.name,
       venueAddress: venue.address,
       description: tr.rules || undefined,
+      sportType: tr.sport_type,
       tournamentId: tr.id,
       tournamentTitle: tr.title,
       details: {
@@ -839,6 +845,7 @@ export async function fetchUnifiedCalendarEntries(
       isAllDay: false,
       venueName: venue.name,
       venueAddress: venue.address,
+      sportType: parentTourn.sport_type,
       tournamentId: parentTourn.id,
       tournamentTitle: parentTourn.title,
       details: {

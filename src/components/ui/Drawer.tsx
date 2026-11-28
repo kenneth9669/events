@@ -36,17 +36,17 @@ export const Drawer: React.FC<DrawerProps> = ({
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full max-w-sm sm:max-w-md h-full bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-800 flex flex-col p-5 shadow-2xl ${
+        className={`relative z-10 w-full max-w-sm sm:max-w-md h-full bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-800 flex flex-col p-6 shadow-2xl ${
           side === 'left' ? 'mr-auto border-r' : 'ml-auto border-l'
         }`}
       >
-        <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-200 dark:border-zinc-800">
-          <div className="font-heading font-bold text-base text-zinc-900 dark:text-zinc-100">{title}</div>
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="font-heading font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100">{title}</div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer min-w-[32px] min-h-[32px] flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>

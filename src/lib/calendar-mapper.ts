@@ -16,6 +16,9 @@ export interface CalendarEntry {
   endTime: Date;
   venueName?: string;
   description?: string;
+  posterUrl?: string | null;
+  logoUrl?: string | null;
+  sportType?: string;
   details?: {
     format?: string;
     roundNumber?: number;
@@ -85,6 +88,8 @@ export function mapEventToCalendarEntry(event: EventRow): CalendarEntry {
     endTime: end,
     venueName: event.venue_name || 'Magsaysay City Venue',
     description: event.description || undefined,
+    posterUrl: event.poster_url || null,
+    logoUrl: event.poster_url || null,
   };
 }
 
@@ -111,6 +116,7 @@ export function mapTournamentToCalendarEntry(tournament: TournamentRow, venueNam
     endTime: end,
     venueName: venueName || 'Magsaysay Sports Complex',
     description: tournament.rules || undefined,
+    sportType: tournament.sport_type,
     details: {
       format: tournament.format.replace('_', ' ').toUpperCase(),
     },
